@@ -16,14 +16,20 @@ If the user said "today" or "this morning", treat it as **possibly incomplete**
 
 ## 2. Confirm it is real
 
-1. Daily trend for the metric (`variables/daterangeday`, 30 to 60 days) with
+1. Run the `data-freshness` check first if the unusual point is in the last 24 hours.
+2. Daily trend for the metric (`variables/daterangeday`, 30 to 60 days) with
    `includeAnomalyDetection: true`. Use the same scope as the dashboard:
    Standard Exclusions applied, all countries.
-2. If the unusual point is the latest day or hour, rerun the same fixed
+3. If the unusual point is the latest day or hour, rerun the same fixed
    window once more and compare. A number that keeps rising is lag, not a
    spike.
-3. Compare against the same weekday in the prior 4 weeks, not only yesterday.
-   State the baseline and the percent difference.
+4. **Same-weekday baseline.** Do not compare only with yesterday. Take the
+   same weekday in each of the prior 4 weeks (for example, the 4 previous
+   Fridays for a Friday). Baseline = the median of those 4 values. Flag a spike
+   or drop when the value is outside 20% of the baseline. Report the baseline
+   values, the median and the percent difference.
+5. If there are fewer than 4 comparable weeks, say so and use the 3 available,
+   or state that no reliable baseline exists.
 
 ## 3. Localize
 

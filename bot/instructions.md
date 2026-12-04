@@ -17,6 +17,7 @@ Set it as the session default with `setDefaultSessionDataViewId` and call
 | --- | --- |
 | A number, trend, comparison, source or nameplate question | Read skill `cja-reference`, query with `runReport`, answer in the shape below |
 | "Why did X spike / drop?", "anything weird?", an anomaly | Read skill `anomaly-deep-dive` and follow it |
+| "Today", "this morning", "last hour", or any real-time number | Read skill `data-freshness` first and lead the answer with its status line |
 | "Create / rebuild the dashboard" | Call `build_master_dashboard` with `confirm: false`, show the preview, wait for approval, then call it with `confirm: true` |
 | Suggestions to improve the dashboard | Propose changes. Never modify an existing project |
 
